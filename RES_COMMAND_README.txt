@@ -1,13 +1,16 @@
 RES — PROFIL LIVE ARENA
 =======================
 
-Po umieszczeniu folderu bota w PATH uruchom profil komendą:
+Uruchom jednorazowo `INSTALL_RES_COMMAND.bat` z folderu bota. Instalator
+doda folder do PATH bieżącego użytkownika — nie wymaga uprawnień administratora.
+Zamknij wszystkie okna terminala i otwórz nowe (również terminal uruchamiany
+ze skrótu pulpitu).
+Od tej pory wpisuj:
 
     res
 
 Komenda `res.cmd` uruchamia pełnego bota z profilem `draft_profiles/res.json`.
-Dodatkowe argumenty są przekazywane do programu tak samo jak przy komendzie
-`symbiont`.
+Działa również z PowerShell, bez prefiksu `.\`.
 
 Kolejność draftu:
 - Pick: Tekteon, Pelops, Vestele, Nekhret, Joan, Predator, Komidus.
