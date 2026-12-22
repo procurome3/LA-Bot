@@ -791,8 +791,20 @@ def combat_turn_debug(frame_bgr):
 
 
 class CombatAnalyzer:
-    def __init__(self, vision, active_families=None, opponent_families=None):
+    def __init__(
+        self,
+        vision,
+        active_families=None,
+        opponent_families=None,
+        skill_priority_by_family=None,
+    ):
         self.vision = vision
+        self.skill_priority_by_family = {
+            family: list(priority)
+            for family, priority in SKILL_PRIORITY_BY_FAMILY.items()
+        }
+        for family, priority in (skill_priority_by_family or {}).items():
+            self.skill_priority_by_family[family] = list(priority)
         self.active_family_hints = {
             _normalize_family_hint(x)
             for x in (active_families or ())
@@ -3018,7 +3030,7 @@ class CombatAnalyzer:
         if not alive:
             return None, "no-live-target", 0.0
 
-                visible = [s for s in alive if not s["veil"]]
+        visible = [s for s in alive if not s["veil"]]
         pool = visible if visible else alive
         pool, avoid_reason = self._target_avoid_pool(pool)
 
@@ -3696,7 +3708,7 @@ class CombatAnalyzer:
         alive = [s for s in states if s.get("alive")]
         if not alive:
             return False, "no-live-target"
-                visible = [s for s in alive if not s.get("veil")]
+        visible = [s for s in alive if not s.get("veil")]
         pool = visible if visible else alive
         reasons = []
         if not visible:
@@ -3720,7 +3732,7 @@ class CombatAnalyzer:
 
     def choose_enemy_target(self, states, affinity_aware, lowest_hp, policy=None):
         policy = policy or {}
-                alive = [s for s in states if s["alive"]]
+        alive = [s for s in states if s["alive"]]
         if not alive:
             return None, "no-live-target"
 
@@ -3865,7 +3877,7 @@ class CombatAnalyzer:
         return None, None, "no-ally-selection-marker"
 
     def _skill_decision_rank(self, item, family):
-        priorities = SKILL_PRIORITY_BY_FAMILY.get(family, [])
+        priorities = self.skill_priority_by_family.get(family, [])
 
         # V12: skill musi być JAWNIE obecny w priority tej rodziny.
         # Dzięki temu Mikage nie dotknie A4, jeśli jej plan to A3>A2>A1.
@@ -4409,6 +4421,7 @@ class CombatEngine:
         debug_dir="./debug",
         active_families=None,
         opponent_families=None,
+        skill_priority_by_family=None,
     ):
         self.vision = vision
         self.mouse = mouse
@@ -4425,6 +4438,7 @@ class CombatEngine:
             vision,
             active_families=active_families,
             opponent_families=opponent_families,
+            skill_priority_by_family=skill_priority_by_family,
         )
 
         self._your_turn_icon = None
