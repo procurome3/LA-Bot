@@ -1,0 +1,41 @@
+{
+  "pick_priority": [
+    "tekteon",
+    "pelops",
+    "vestele",
+    "nekhret",
+    "joan",
+    "predator",
+    "komidus"
+  ],
+  "ban_priority": [
+    "solonar",
+    "orynyx",
+    "predator",
+    "shu_zhen"
+  ],
+  "leader_priority": [
+    "joan",
+    "nekhret",
+    "vestele",
+    "predator",
+    "tekteon"
+  ],
+  "skill_priority_by_family": {
+    "tekteon": ["A3", "A2", "A1"],
+    "pelops": ["A3", "A2", "A1"],
+    "vestele": ["A3", "A2", "A1"],
+    "nekhret": ["A2", "A3", "A1"],
+    "joan_f1": ["A2", "A3", "A1"],
+    "joan_f2": ["A2", "A3", "A1"],
+    "predator": ["A2", "A3", "A1"],
+    "komidus_f1": ["A4", "A1"],
+    "komidus_f2": ["A3", "A2", "A1"]
+  },
+  "counter_pick": {},
+  "counter_pick_rules": [],
+  "ban_rules": [],
+  "opponent_templates": {},
+  "pick_templates": {},
+  "ban_templates": {}
+}

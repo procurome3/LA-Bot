@@ -2949,6 +2949,7 @@ def _executeManualCombat(picked_champions=None, opponent_champions=None):
     debug_dir="./debug",
     active_families=tuple(picked_champions or ()),
     opponent_families=tuple(opponent_champions or ()),
+    skill_priority_by_family=DRAFT_PROFILE.skill_priority_by_family,
   )
   engine.run()
 

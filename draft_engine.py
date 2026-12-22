@@ -162,6 +162,7 @@ class DraftProfile:
     pick_priority: List[str]
     ban_priority: List[str]
     leader_priority: List[str]
+    skill_priority_by_family: Dict[str, List[str]] = field(default_factory=dict)
     counter_pick: Dict[str, List[str]] = field(default_factory=dict)
     counter_pick_rules: List[dict] = field(default_factory=list)
     ban_rules: List[dict] = field(default_factory=list)
@@ -185,6 +186,31 @@ class DraftProfile:
         pick = _unique(data.get("pick_priority", fallback_pick) or fallback_pick)
         ban = _unique(data.get("ban_priority", fallback_ban) or fallback_ban)
         leader = _unique(data.get("leader_priority", fallback_leader) or fallback_leader)
+
+        skill_priorities: Dict[str, List[str]] = {}
+        raw_skill_priorities = data.get("skill_priority_by_family", {})
+        if not isinstance(raw_skill_priorities, Mapping):
+            raise ValueError("skill_priority_by_family must be an object")
+        for family, order in raw_skill_priorities.items():
+            family_key = re.sub(
+                r"[^a-z0-9]+",
+                "_",
+                Path(str(family)).stem.strip().lower(),
+            ).strip("_")
+            if not family_key or not isinstance(order, (list, tuple)):
+                raise ValueError(
+                    f"invalid skill priority entry for family {family!r}"
+                )
+            skills: List[str] = []
+            for skill in order:
+                skill_id = str(skill).strip().upper()
+                if not re.fullmatch(r"A\d+", skill_id):
+                    raise ValueError(
+                        f"invalid skill id for family {family!r}: {skill!r}"
+                    )
+                if skill_id not in skills:
+                    skills.append(skill_id)
+            skill_priorities[family_key] = skills
 
         cp: Dict[str, List[str]] = {}
         for enemy, order in (data.get("counter_pick", {}) or {}).items():
@@ -231,6 +257,7 @@ class DraftProfile:
             pick_priority=pick,
             ban_priority=ban,
             leader_priority=leader,
+            skill_priority_by_family=skill_priorities,
             counter_pick=cp,
             counter_pick_rules=cp_rules,
             ban_rules=ban_rules,
